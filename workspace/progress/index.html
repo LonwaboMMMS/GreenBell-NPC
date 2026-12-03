@@ -39,7 +39,15 @@
 .issue-register{margin-top:18px}.issue-register .issue-intro{font-size:10px;color:var(--muted);margin:-5px 0 14px}.issue-register-list{display:grid;gap:11px}.issue-record{padding:14px;border:1px solid var(--line);border-radius:7px;background:#fbfcf9;break-inside:avoid}.issue-record-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.issue-record h3{font:700 12px Manrope;margin:0 0 5px}.issue-record p{font-size:10px;color:var(--muted);margin:6px 0}.issue-meta{display:flex;flex-wrap:wrap;gap:7px 14px;font-size:9px;color:var(--muted);margin-top:9px}.issue-empty{padding:15px;border:1px dashed var(--line);border-radius:7px;color:var(--muted);font-size:11px}.issue-source{font-size:8px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green)}
 
 .review-history{display:grid;gap:10px}.review-history-item{padding:13px;border:1px solid var(--line);border-radius:7px;background:#fbfcf9}.review-history-item h3{font:700 12px Manrope;margin:0 0 5px}.review-history-item p{font-size:10px;color:var(--muted);margin:4px 0}.review-history-item small{font-size:9px;color:var(--muted)}
-</style></head><body>
+</style>
+<meta name="theme-color" content="#285b27">
+<link rel="manifest" href="/workspace/manifest.webmanifest">
+<link rel="icon" href="/workspace/app-icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Green Bell">
+</head><body>
 <div class="ribbon"><b>MONTHLY REPORT PREVIEW</b> Sample information for demonstration — live task history will come from D1.</div>
 <header class="topbar"><a class="brand" href="/workspace/"><span class="mark">GB</span><span><b>green bell</b><small>workspace progress</small></span></a><nav class="links"><a href="/workspace/">← Workspace</a><a href="/workspace/admin/">Admin</a></nav></header>
 <main>
@@ -207,4 +215,13 @@ function renderTaskReviewHistory(){
 }
 renderTaskReviewHistory();
 window.addEventListener("storage",e=>{if(e.key===reviewStoreKey)renderTaskReviewHistory();});
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/workspace/service-worker.js", { scope: "/workspace/" })
+      .catch(error => console.error("Green Bell workspace service worker registration failed:", error));
+  });
+}
+</script>
+</body></html>
