@@ -35,6 +35,8 @@
   .callout{padding:14px}.callout strong{font-size:22pt}
   a{color:inherit!important;text-decoration:none!important}
 }
+
+.issue-register{margin-top:18px}.issue-register .issue-intro{font-size:10px;color:var(--muted);margin:-5px 0 14px}.issue-register-list{display:grid;gap:11px}.issue-record{padding:14px;border:1px solid var(--line);border-radius:7px;background:#fbfcf9;break-inside:avoid}.issue-record-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.issue-record h3{font:700 12px Manrope;margin:0 0 5px}.issue-record p{font-size:10px;color:var(--muted);margin:6px 0}.issue-meta{display:flex;flex-wrap:wrap;gap:7px 14px;font-size:9px;color:var(--muted);margin-top:9px}.issue-empty{padding:15px;border:1px dashed var(--line);border-radius:7px;color:var(--muted);font-size:11px}.issue-source{font-size:8px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green)}
 </style></head><body>
 <div class="ribbon"><b>MONTHLY REPORT PREVIEW</b> Sample information for demonstration — live task history will come from D1.</div>
 <header class="topbar"><a class="brand" href="/workspace/"><span class="mark">GB</span><span><b>green bell</b><small>workspace progress</small></span></a><nav class="links"><a href="/workspace/">← Workspace</a><a href="/workspace/admin/">Admin</a></nav></header>
@@ -73,6 +75,8 @@
 <div class="task" data-task-id="site-inspection-notes" data-due="2026-12-02" data-status="in-progress"><div class="tasktop"><div><h3>Submit community site inspection notes</h3><p>Owner: Lonwabo</p></div><span class="pill late">1 day overdue</span></div><div class="meta"><span>Due: 02 Dec 2026</span><span>Progress: 40%</span></div><div class="reason" id="siteInspectionReasonPreview"><b>Reason for delay</b><span class="reason-empty">No explanation submitted yet. Open this task to provide one.</span></div><div class="meta" id="siteInspectionNextPreview"><span>Next action: Awaiting member update</span><span>Revised target: Not set</span></div></div>
 </article>
 </section>
+
+<section class="panel section issue-register" id="sharedIssueRegister"><div class="panelhead"><h2>Reported issues, blockers & management updates</h2><span id="issueRegisterCount">Shared register</span></div><p class="issue-intro">Reports submitted from the member workspace and admin console are collected here for the selected reporting month.</p><div class="issue-register-list" id="issueRegisterList"><div class="issue-empty">No reports recorded for this period yet.</div></div></section>
 <section class="panel section"><div class="panelhead"><h2>Delays, blockers & management notes</h2><span>Accountability record</span></div>
 <div class="task"><div class="tasktop"><div><h3>Supplier response dependency</h3><p>Impact: Procurement decision delayed</p></div><span class="pill waiting">External dependency</span></div><p style="margin-top:8px">Follow-up required: record each supplier contact attempt, request a response deadline and obtain an alternative quotation if no response is received.</p></div>
 <div class="task"><div class="tasktop"><div><h3>Transport coordination</h3><p>Impact: Site inspection and reporting delayed</p></div><span class="pill waiting">Operational blocker</span></div><p style="margin-top:8px">Follow-up required: confirm who is arranging transport, agree on a site visit date and update the task deadline if necessary.</p></div>
@@ -82,6 +86,17 @@
 <div class="footnote">Green Bell NPC · Monthly progress report preview · Sample data only until D1 is connected</div>
 </main>
 <script>
+
+
+const managementStoreKey="greenBellManagementReportsPreview";
+function readManagementReports(){try{return JSON.parse(localStorage.getItem(managementStoreKey))||[]}catch(e){return [];}}
+function issueEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function renderIssueRegister(){
+ const selectedMonth=document.getElementById("month").value;
+ const entries=readManagementReports().filter(item=>(item.dateKey||"").slice(0,7)===selectedMonth).slice().reverse();
+ document.getElementById("issueRegisterCount").textContent=entries.length+" report"+(entries.length===1?"":"s");
+ document.getElementById("issueRegisterList").innerHTML=entries.length?entries.map(item=>'<article class="issue-record"><div class="issue-record-head"><div><div class="issue-source">'+issueEscape(item.source)+' submission · '+issueEscape(item.type)+'</div><h3>'+issueEscape(item.title)+'</h3></div><span class="pill '+(item.status==="Resolved"?"completed":item.priority==="Urgent"||item.priority==="High"?"late":"waiting")+'">'+issueEscape(item.status||"Open")+'</span></div><p>'+issueEscape(item.description)+'</p>'+(item.task?'<p><b>Related task:</b> '+issueEscape(item.task)+'</p>':'')+(item.requestedSupport?'<p><b>Support requested:</b> '+issueEscape(item.requestedSupport)+'</p>':'')+(item.managementNotes?'<p><b>Management decision / action:</b> '+issueEscape(item.managementNotes)+'</p>':'')+'<div class="issue-meta"><span>Reported by: '+issueEscape(item.reportedBy)+'</span><span>Reported: '+issueEscape(item.reportedAt)+'</span><span>Priority: '+issueEscape(item.priority)+'</span>'+(item.actionOwner?'<span>Responsible: '+issueEscape(item.actionOwner)+'</span>':'')+(item.targetDate?'<span>Follow-up: '+issueEscape(item.targetDate)+'</span>':'')+'</div></article>').join(""):'<div class="issue-empty">No member or admin reports have been saved for '+issueEscape(selectedMonth)+'. Submissions will appear here automatically when made in this browser preview.</div>';
+}
 
 const commentStoreKey="greenBellTaskCommentsPreview";
 const accountName=localStorage.getItem("greenBellPreviewUserName")||"Lonwabo";
@@ -162,6 +177,8 @@ document.getElementById("commentForm").addEventListener("submit",e=>{
 });
 
 renderDelayPreview();
+renderIssueRegister();
+window.addEventListener("storage",e=>{if(e.key===managementStoreKey)renderIssueRegister();});
 const exportButton=document.getElementById("exportPdf");
 exportButton.addEventListener("click",()=>{
  const selected=month.value;
@@ -175,5 +192,5 @@ window.addEventListener("beforeprint",()=>{
  document.getElementById("printPeriod").textContent=labels[month.value]||month.value;
 });
 const month=document.getElementById("month");
-month.addEventListener("change",()=>{const labels={"2026-12":"December 2026","2026-11":"November 2026","2026-10":"October 2026"};document.querySelector(".head h1").textContent="Monthly progress report";document.querySelector(".ribbon").innerHTML="<b>MONTHLY REPORT PREVIEW</b> "+labels[month.value]+" selected · Sample information only — historical records will come from D1.";});
+month.addEventListener("change",()=>{renderIssueRegister();const labels={"2026-12":"December 2026","2026-11":"November 2026","2026-10":"October 2026"};document.querySelector(".head h1").textContent="Monthly progress report";document.querySelector(".ribbon").innerHTML="<b>MONTHLY REPORT PREVIEW</b> "+labels[month.value]+" selected · Sample information only — historical records will come from D1.";});
 </script></body></html>
