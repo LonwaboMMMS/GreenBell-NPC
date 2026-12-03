@@ -42,7 +42,7 @@
 </article>
 <article class="panel"><div class="panelhead"><h2>Overdue tasks & reasons</h2><span>Requires follow-up</span></div>
 <div class="task"><div class="tasktop"><div><h3>Obtain updated supplier quotations</h3><p>Owner: Green Bell Member 2</p></div><span class="pill late">2 days overdue</span></div><div class="meta"><span>Due: 01 Dec 2026</span><span>Progress: 70%</span></div><div class="reason"><b>Reason for delay</b>Supplier has not returned the revised quotations despite follow-up. The task cannot be finalised until the prices are confirmed.</div><div class="meta"><span>Next action: Contact an alternative supplier</span><span>Revised target: 05 Dec 2026</span></div></div>
-<div class="task"><div class="tasktop"><div><h3>Submit community site inspection notes</h3><p>Owner: Lonwabo</p></div><span class="pill late">1 day overdue</span></div><div class="meta"><span>Due: 02 Dec 2026</span><span>Progress: 40%</span></div><div class="reason"><b>Reason for delay</b>Site visit was postponed because transport arrangements were not confirmed. Inspection notes and photographs are therefore still outstanding.</div><div class="meta"><span>Next action: Confirm transport and complete visit</span><span>Revised target: 06 Dec 2026</span></div></div>
+<div class="task" data-task-id="site-inspection-notes" data-due="2026-12-02" data-status="in-progress"><div class="tasktop"><div><h3>Submit community site inspection notes</h3><p>Owner: Lonwabo</p></div><span class="pill late">1 day overdue</span></div><div class="meta"><span>Due: 02 Dec 2026</span><span>Progress: 40%</span></div><div class="reason" id="siteInspectionReasonPreview"><b>Reason for delay</b><span class="reason-empty">No explanation submitted yet. Open this task to provide one.</span></div><div class="meta" id="siteInspectionNextPreview"><span>Next action: Awaiting member update</span><span>Revised target: Not set</span></div></div>
 </article>
 </section>
 <section class="panel section"><div class="panelhead"><h2>Delays, blockers & management notes</h2><span>Accountability record</span></div>
@@ -50,7 +50,7 @@
 <div class="task"><div class="tasktop"><div><h3>Transport coordination</h3><p>Impact: Site inspection and reporting delayed</p></div><span class="pill waiting">Operational blocker</span></div><p style="margin-top:8px">Follow-up required: confirm who is arranging transport, agree on a site visit date and update the task deadline if necessary.</p></div>
 <div class="task"><div class="tasktop"><div><h3>Management review</h3><p>Suggested action</p></div><span class="pill ongoing">Open</span></div><p style="margin-top:8px">Review overdue assignments with their owners, confirm realistic revised deadlines and make sure every delay has an explanation, a responsible person and a next action.</p></div>
 </section>
-<div class="detail-backdrop" id="detailBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><section class="detail-modal"><div class="detail-head"><h2 id="detailTitle">Task details</h2><button class="detail-close" id="detailClose" type="button" aria-label="Close">×</button></div><div class="detail-copy" id="detailCopy"></div><section class="comments"><h3>Task comments</h3><div id="commentList"></div><form class="comment-form" id="commentForm"><textarea id="commentText" maxlength="2000" placeholder="Write a comment or progress note..." required></textarea><button type="submit">Post comment</button></form><p class="footnote" style="text-align:left;margin:9px 0 0">Comments are saved in this browser preview and appear when this task is opened again.</p></section></section></div>
+<div class="detail-backdrop" id="detailBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><section class="detail-modal"><div class="detail-head"><h2 id="detailTitle">Task details</h2><button class="detail-close" id="detailClose" type="button" aria-label="Close">×</button></div><div class="detail-copy" id="detailCopy"></div><section id="delaySection" class="comments" style="display:none"><h3>Reason for delay</h3><p class="detail-copy" style="margin:0 0 12px">This task is past its due date and has not been completed. Please explain the delay and provide a realistic next step.</p><form id="delayForm" class="comment-form"><label for="delayReason" style="display:block;font-size:10px;font-weight:700;margin:10px 0 6px">Why was this task delayed?</label><textarea id="delayReason" maxlength="2000" placeholder="Explain what prevented completion..." required></textarea><label for="delayNext" style="display:block;font-size:10px;font-weight:700;margin:10px 0 6px">What is the next action?</label><textarea id="delayNext" maxlength="1000" placeholder="What will be done to move this task forward?" required></textarea><label for="delayDate" style="display:block;font-size:10px;font-weight:700;margin:10px 0 6px">Revised completion date</label><input id="delayDate" type="date" required style="width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;font:12px DM Sans"><button type="submit">Submit delay explanation</button></form><div id="delaySaved" style="margin-top:12px"></div></section><section class="comments"><h3>Task comments</h3><div id="commentList"></div><form class="comment-form" id="commentForm"><textarea id="commentText" maxlength="2000" placeholder="Write a comment or progress note..." required></textarea><button type="submit">Post comment</button></form><p class="footnote" style="text-align:left;margin:9px 0 0">Comments are saved in this browser preview and appear when this task is opened again.</p></section></section></div>
 <div class="footnote">Green Bell NPC · Monthly progress report preview · Sample data only until D1 is connected</div>
 </main>
 <script>
@@ -64,11 +64,38 @@ function renderComments(){
  const all=readComments(),items=all[activeTaskTitle]||[];
  document.getElementById("commentList").innerHTML=items.length?items.map(item=>'<article class="comment"><strong>'+safeText(item.author)+'</strong><time>'+safeText(item.timestamp)+'</time><p>'+safeText(item.text)+'</p></article>').join(""):'<p class="no-comments">No comments yet. Start the discussion for this task.</p>';
 }
+const delayStoreKey="greenBellTaskDelayReasonsPreview";
+function readDelayReasons(){try{return JSON.parse(localStorage.getItem(delayStoreKey))||{}}catch(e){return {};}}
+function isOverdue(card){
+ const due=card.dataset.due;
+ const status=(card.dataset.status||"").toLowerCase();
+ if(!due||status==="completed"||status==="done")return false;
+ const today=new Date();today.setHours(0,0,0,0);
+ const deadline=new Date(due+"T00:00:00");
+ return deadline<today;
+}
+function formatDate(value){if(!value)return "Not set";return new Intl.DateTimeFormat("en-ZA",{timeZone:"Africa/Johannesburg",day:"2-digit",month:"short",year:"numeric"}).format(new Date(value+"T12:00:00"));}
+function renderDelayPreview(){
+ const saved=readDelayReasons()["site-inspection-notes"];
+ const reason=document.getElementById("siteInspectionReasonPreview");
+ const next=document.getElementById("siteInspectionNextPreview");
+ if(!reason||!next)return;
+ reason.innerHTML=saved?'<b>Reason for delay · '+safeText(saved.author)+'</b>'+safeText(saved.reason)+'<small style="display:block;margin-top:5px">'+safeText(saved.timestamp)+'</small>':'<b>Reason for delay</b><span class="reason-empty">No explanation submitted yet. Open this task to provide one.</span>';
+ next.innerHTML=saved?'<span>Next action: '+safeText(saved.next)+'</span><span>Revised target: '+safeText(formatDate(saved.revisedDate))+'</span>':'<span>Next action: Awaiting member update</span><span>Revised target: Not set</span>';
+}
 function openTask(card){
  const title=card.querySelector("h3")?.textContent?.trim()||"Task details";
  activeTaskTitle=title;
  document.getElementById("detailTitle").textContent=title;
  document.getElementById("detailCopy").textContent=card.innerText.trim();
+ const delaySection=document.getElementById("delaySection");
+ const overdue=isOverdue(card);
+ delaySection.style.display=overdue?"block":"none";
+ const saved=readDelayReasons()[card.dataset.taskId||""];
+ document.getElementById("delaySaved").innerHTML=saved?'<div class="reason"><b>Submitted by '+safeText(saved.author)+' · '+safeText(saved.timestamp)+'</b>'+safeText(saved.reason)+'<p style="margin-top:7px"><b>Next action:</b> '+safeText(saved.next)+'</p><p style="margin-top:4px"><b>Revised completion:</b> '+safeText(formatDate(saved.revisedDate))+'</p></div>':'';
+ document.getElementById("delayReason").value=saved?.reason||"";
+ document.getElementById("delayNext").value=saved?.next||"";
+ document.getElementById("delayDate").value=saved?.revisedDate||"";
  renderComments();
  document.getElementById("detailBackdrop").style.display="flex";
 }
@@ -79,6 +106,21 @@ document.querySelectorAll(".task").forEach(card=>card.addEventListener("click",e
 const detailBackdrop=document.getElementById("detailBackdrop");
 document.getElementById("detailClose").addEventListener("click",()=>detailBackdrop.style.display="none");
 detailBackdrop.addEventListener("click",e=>{if(e.target===detailBackdrop)detailBackdrop.style.display="none"});
+document.getElementById("delayForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const card=document.querySelector('[data-task-id="site-inspection-notes"]');
+ if(!card||!isOverdue(card)){alert("A delay explanation is only available after a task becomes overdue.");return;}
+ const reason=document.getElementById("delayReason").value.trim();
+ const next=document.getElementById("delayNext").value.trim();
+ const revisedDate=document.getElementById("delayDate").value;
+ if(!reason||!next||!revisedDate)return;
+ const all=readDelayReasons();
+ all["site-inspection-notes"]={author:accountName,reason,next,revisedDate,timestamp:new Intl.DateTimeFormat("en-ZA",{timeZone:"Africa/Johannesburg",dateStyle:"medium",timeStyle:"short"}).format(new Date())};
+ try{localStorage.setItem(delayStoreKey,JSON.stringify(all));}catch(err){alert("Unable to save this explanation in browser storage.");return;}
+ renderDelayPreview();
+ const saved=all["site-inspection-notes"];
+ document.getElementById("delaySaved").innerHTML='<div class="reason"><b>Submitted by '+safeText(saved.author)+' · '+safeText(saved.timestamp)+'</b>'+safeText(saved.reason)+'<p style="margin-top:7px"><b>Next action:</b> '+safeText(saved.next)+'</p><p style="margin-top:4px"><b>Revised completion:</b> '+safeText(formatDate(saved.revisedDate))+'</p></div>';
+});
 document.getElementById("commentForm").addEventListener("submit",e=>{
  e.preventDefault();
  const field=document.getElementById("commentText"),value=field.value.trim();
@@ -89,6 +131,7 @@ document.getElementById("commentForm").addEventListener("submit",e=>{
  field.value="";renderComments();
 });
 
+renderDelayPreview();
 const month=document.getElementById("month");
 month.addEventListener("change",()=>{const labels={"2026-12":"December 2026","2026-11":"November 2026","2026-10":"October 2026"};document.querySelector(".head h1").textContent="Monthly progress report";document.querySelector(".ribbon").innerHTML="<b>MONTHLY REPORT PREVIEW</b> "+labels[month.value]+" selected · Sample information only — historical records will come from D1.";});
 </script></body></html>
