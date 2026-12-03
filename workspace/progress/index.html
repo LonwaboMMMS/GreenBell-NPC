@@ -8,11 +8,39 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button,select{font:inherit}.ribbon{background:#243c22;color:#eaf2e5;text-align:center;padding:8px 14px;font-size:11px}.ribbon b{color:#b8d79b;margin-right:7px}.topbar{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5.5%}.brand{display:flex;align-items:center;gap:11px}.mark{width:36px;height:36px;display:grid;place-items:center;background:var(--green);color:#fff;border-radius:12px 12px 12px 4px;font:800 12px Manrope}.brand b{font:800 16px Manrope}.brand small{display:block;color:var(--green);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.links{display:flex;gap:17px;font-size:11px;font-weight:700;color:var(--muted)}main{max-width:1400px;margin:auto;padding:35px 5.5% 65px}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:23px}.eyebrow{font-size:10px;color:var(--green);font-weight:700;letter-spacing:.15em;text-transform:uppercase}.head h1{font:800 32px Manrope;letter-spacing:-1.3px;margin:7px 0 5px}.head p{font-size:12px;color:var(--muted);margin:0}.period{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px 10px}.period label{font-size:10px;font-weight:700;color:var(--muted)}.period select{border:0;background:transparent;font-size:11px;font-weight:700;color:var(--ink);outline:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:17px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:8px}.stat{padding:17px 19px}.stat small{font-size:10px;color:var(--muted)}.stat strong{display:block;font:800 27px Manrope;margin-top:5px}.stat .foot{font-size:9px;color:var(--muted);margin-top:3px}.overview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.75fr);gap:15px;margin-bottom:17px}.panel{padding:20px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panelhead h2{font:800 15px Manrope;margin:0}.panelhead span{font-size:10px;color:var(--muted)}.barline{display:grid;grid-template-columns:100px 1fr 38px;align-items:center;gap:10px;margin:14px 0;font-size:10px}.track{height:8px;border-radius:20px;background:#edf0e9;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--green)}.fill.blue{background:var(--blue)}.fill.amber{background:#c38a32}.callout{background:var(--deep);color:#fff;border-radius:8px;padding:21px}.callout small{color:#d1dfc9;font-size:10px}.callout strong{display:block;font:800 30px Manrope;margin:7px 0}.callout p{font-size:10px;color:#d1dfc9;margin:0}.section{margin-top:17px}.task{cursor:pointer;padding:15px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0;padding-top:2px}.task:hover h3{color:var(--green)}.tasktop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.task h3{font:700 12px Manrope;margin:0 0 4px}.task p{font-size:10px;color:var(--muted);margin:0}.pill{display:inline-block;white-space:nowrap;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:700}.completed{background:var(--soft);color:var(--green)}.ongoing{background:var(--blue-bg);color:var(--blue)}.late{background:var(--red-bg);color:var(--red)}.waiting{background:var(--amber-bg);color:var(--amber)}.meta{display:flex;gap:15px;flex-wrap:wrap;margin-top:9px;font-size:9px;color:var(--muted)}.reason{margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--red-bg);font-size:10px;color:#75443d}.reason b{display:block;margin-bottom:3px;color:var(--red)}.reason.amber{background:var(--amber-bg);color:#79551d}.reason.amber b{color:var(--amber)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}.empty{font-size:11px;color:var(--muted);padding:18px 0}.footnote{text-align:center;font-size:10px;color:#92998b;margin-top:25px}
 @media(max-width:850px){.overview{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.topbar{height:66px;padding:0 16px}.links{gap:10px;font-size:10px}main{padding:27px 15px 55px}.head{display:block}.head h1{font-size:26px}.period{display:inline-flex;margin-top:15px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.panel{padding:16px}.cols{grid-template-columns:1fr}.tasktop{gap:7px}.meta{gap:8px}}
 .detail-backdrop{display:none;position:fixed;inset:0;z-index:40;background:rgba(20,30,17,.52);padding:18px;align-items:center;justify-content:center}.detail-modal{width:min(100%,620px);max-height:88vh;overflow:auto;background:#fff;border-radius:10px;padding:22px;box-shadow:0 18px 55px rgba(40,55,28,.15)}.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:15px}.detail-head h2{font:800 18px Manrope;margin:0}.detail-close{border:0;border-radius:50%;width:31px;height:31px;background:var(--soft);color:var(--green);font-size:20px;flex:0 0 auto}.detail-copy{font-size:11px;color:var(--muted);white-space:pre-line;line-height:1.7}.comments{border-top:1px solid var(--line);margin-top:20px;padding-top:17px}.comments h3{font:800 14px Manrope;margin:0 0 12px}.comment-form textarea{width:100%;min-height:85px;resize:vertical;border:1px solid var(--line);border-radius:6px;padding:11px;font:12px 'DM Sans',sans-serif}.comment-form button{margin-top:9px;border:0;border-radius:5px;background:var(--green);color:#fff;padding:10px 14px;font-size:11px;font-weight:700}.comment{padding:12px 0;border-top:1px solid var(--line)}.comment strong{font-size:11px}.comment time{display:block;color:var(--muted);font-size:9px;margin:2px 0 6px}.comment p{font-size:11px;white-space:pre-wrap;margin:0;color:#50594a}.no-comments{font-size:10px;color:var(--muted);padding:8px 0}
+
+.head-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}.export-button{border:0;border-radius:7px;background:var(--deep);color:#fff;padding:11px 15px;font:700 11px "DM Sans",sans-serif;cursor:pointer;white-space:nowrap}.export-button:hover{background:var(--green)}.export-button span{font-size:15px;margin-right:5px}
+.print-report-header{display:none}
+@media(max-width:600px){.head-actions{justify-content:flex-start}.export-button{padding:10px 12px}}
+@page{size:A4;margin:14mm 13mm 16mm}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{background:#fff!important;color:#20271b!important;font-size:10pt}
+  .ribbon,.topbar,.head-actions,.detail-backdrop{display:none!important}
+  main{max-width:none!important;margin:0!important;padding:0!important}
+  .print-report-header{display:flex!important;align-items:center;gap:15px;border-bottom:2px solid #438116;padding:0 0 12px;margin:0 0 18px}
+  .print-report-header img{width:88px;height:auto;max-height:65px;object-fit:contain}
+  .print-brand-copy{flex:1}.print-brand-copy strong{display:block;font:800 17pt Manrope,sans-serif;color:#285b27}.print-brand-copy span{display:block;font-size:8pt;letter-spacing:1.5px;text-transform:uppercase;color:#778071;margin-top:2px}
+  .print-report-meta{text-align:right;font-size:8pt;color:#778071;line-height:1.6}
+  .head{display:block;margin-bottom:16px}.head h1{font-size:23pt;margin:3px 0}.head p{font-size:9pt}
+  .stats{grid-template-columns:repeat(4,1fr);gap:8px}.stat,.panel,.callout{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  .stat{padding:11px}.stat strong{font-size:21pt}
+  .overview{grid-template-columns:1.5fr .75fr;gap:10px}
+  .panel{padding:13px}.panelhead{margin-bottom:10px}.panelhead h2{font-size:11pt}
+  .task{break-inside:avoid;page-break-inside:avoid;padding:10px 0}
+  .task h3{font-size:9pt}.task p,.meta,.reason{font-size:8pt}
+  .cols{grid-template-columns:1fr 1fr;gap:10px}
+  .section{margin-top:11px}
+  .footnote{font-size:8pt;margin-top:15px}
+  .callout{padding:14px}.callout strong{font-size:22pt}
+  a{color:inherit!important;text-decoration:none!important}
+}
 </style></head><body>
 <div class="ribbon"><b>MONTHLY REPORT PREVIEW</b> Sample information for demonstration — live task history will come from D1.</div>
 <header class="topbar"><a class="brand" href="/workspace/"><span class="mark">GB</span><span><b>green bell</b><small>workspace progress</small></span></a><nav class="links"><a href="/workspace/">← Workspace</a><a href="/workspace/admin/">Admin</a></nav></header>
 <main>
-<section class="head"><div><div class="eyebrow">Workspace / Progress</div><h1>Monthly progress report</h1><p>A complete view of work completed, what remains, delays and the reasons behind them.</p></div><div class="period"><label for="month">REPORTING PERIOD</label><select id="month"><option value="2026-12">December 2026</option><option value="2026-11">November 2026</option><option value="2026-10">October 2026</option></select></div></section>
+<div class="print-report-header" aria-hidden="true"><img src="/images/Green%20Bell%20Watermark.png" alt="Green Bell NPC"><div class="print-brand-copy"><strong>Green Bell NPC</strong><span>Monthly progress report</span></div><div class="print-report-meta"><b id="printPeriod">December 2026</b><br>Generated <span id="printGenerated"></span></div></div>
+<section class="head"><div><div class="eyebrow">Workspace / Progress</div><h1>Monthly progress report</h1><p>A complete view of work completed, what remains, delays and the reasons behind them.</p></div><div class="head-actions"><div class="period"><label for="month">REPORTING PERIOD</label><select id="month"><option value="2026-12">December 2026</option><option value="2026-11">November 2026</option><option value="2026-10">October 2026</option></select></div><button class="export-button" id="exportPdf" type="button"><span aria-hidden="true">↓</span> Export PDF</button></div></section>
 <section class="stats">
 <article class="stat"><small>Tasks completed this month</small><strong id="completedCount">4</strong><div class="foot">Submitted and marked complete</div></article>
 <article class="stat"><small>Still outstanding</small><strong id="outstandingCount">5</strong><div class="foot">Not yet completed</div></article>
@@ -134,6 +162,18 @@ document.getElementById("commentForm").addEventListener("submit",e=>{
 });
 
 renderDelayPreview();
+const exportButton=document.getElementById("exportPdf");
+exportButton.addEventListener("click",()=>{
+ const selected=month.value;
+ const periodLabels={"2026-12":"December 2026","2026-11":"November 2026","2026-10":"October 2026"};
+ document.getElementById("printPeriod").textContent=periodLabels[selected]||selected;
+ document.getElementById("printGenerated").textContent=new Intl.DateTimeFormat("en-ZA",{timeZone:"Africa/Johannesburg",dateStyle:"medium"}).format(new Date());
+ window.print();
+});
+window.addEventListener("beforeprint",()=>{
+ const labels={"2026-12":"December 2026","2026-11":"November 2026","2026-10":"October 2026"};
+ document.getElementById("printPeriod").textContent=labels[month.value]||month.value;
+});
 const month=document.getElementById("month");
 month.addEventListener("change",()=>{const labels={"2026-12":"December 2026","2026-11":"November 2026","2026-10":"October 2026"};document.querySelector(".head h1").textContent="Monthly progress report";document.querySelector(".ribbon").innerHTML="<b>MONTHLY REPORT PREVIEW</b> "+labels[month.value]+" selected · Sample information only — historical records will come from D1.";});
 </script></body></html>
