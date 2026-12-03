@@ -19,6 +19,14 @@ main{max-width:1440px;margin:auto;padding:38px 5.5% 70px}.heading{display:flex;j
 
 .review-queue{margin-top:17px}.review-card{padding:16px 0;border-top:1px solid var(--line)}.review-card:first-child{border-top:0}.review-card h3{font:700 13px Manrope;margin:0 0 5px}.review-card p{font-size:11px;color:var(--muted);margin:5px 0}.review-fields{display:grid;grid-template-columns:1fr 180px;gap:9px;margin-top:10px}.review-fields textarea,.review-fields input{width:100%;padding:9px;border:1px solid #dfe5d9;border-radius:6px;font:11px "DM Sans"}.review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.review-actions button{border:0;border-radius:5px;padding:9px 12px;font-size:10px;font-weight:700;cursor:pointer}.approve-review{background:#eaf3e4;color:#356d1d}.return-review{background:#fbf2e3;color:#875719}.review-empty{font-size:11px;color:var(--muted);padding:12px 0}@media(max-width:650px){.review-fields{grid-template-columns:1fr}}
 </style>
+
+<meta name="theme-color" content="#285b27">
+<link rel="manifest" href="/workspace/manifest.webmanifest">
+<link rel="icon" href="/workspace/app-icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Green Bell">
 </head>
 <body>
 <div class="ribbon"><strong>ADMIN PREVIEW</strong> Demo environment — task creation is saved in this browser only. Authentication and D1 are not connected.</div>
@@ -148,5 +156,14 @@ document.getElementById("reviewQueueList").addEventListener("click",e=>{
 });
 renderReviewQueue();
 window.addEventListener("storage",e=>{if(e.key===reviewStoreKey)renderReviewQueue();});
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/workspace/service-worker.js", { scope: "/workspace/" })
+      .catch(error => console.error("Green Bell workspace service worker registration failed:", error));
+  });
+}
 </script>
 </body></html>
