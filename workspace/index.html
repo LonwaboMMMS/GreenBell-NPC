@@ -32,6 +32,14 @@
 
 .task-progress{margin-top:10px}.task-progress-track{height:5px;border-radius:8px;background:#edf0e9;overflow:hidden}.task-progress-track span{display:block;height:100%;background:var(--green);border-radius:8px}.review-note{margin-top:9px;padding:10px 12px;border-radius:6px;background:#f5f7f1;border:1px solid var(--line);font-size:10px;color:#56604f}.review-note strong{display:block;color:var(--ink);margin-bottom:3px}.review-status{font-size:9px;font-weight:700;color:var(--green)}
 </style>
+
+<meta name="theme-color" content="#285b27">
+<link rel="manifest" href="/workspace/manifest.webmanifest">
+<link rel="icon" href="/workspace/app-icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Green Bell">
 </head>
 <body>
   <div class="preview-ribbon"><strong>PREVIEW ENVIRONMENT</strong> This is a visual demonstration. Sign-in, task data and file storage are not connected yet.</div>
@@ -233,6 +241,15 @@
     }));
     renderMemberTaskReviews();
     window.addEventListener("storage",e=>{if(e.key===reviewStoreKey)renderMemberTaskReviews();});
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/workspace/service-worker.js", { scope: "/workspace/" })
+      .catch(error => console.error("Green Bell workspace service worker registration failed:", error));
+  });
+}
 </script>
 </body>
 </html>
