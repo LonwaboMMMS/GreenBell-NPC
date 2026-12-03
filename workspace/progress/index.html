@@ -41,7 +41,7 @@
 <div class="task"><div class="tasktop"><div><h3>Confirm next month's materials and quantities</h3><p>Owner: Green Bell Member 2</p></div><span class="pill waiting">Not started</span></div><div class="meta"><span>Due: 12 Dec 2026</span><span>Next: Verify stock with suppliers</span></div></div>
 </article>
 <article class="panel"><div class="panelhead"><h2>Overdue tasks & reasons</h2><span>Requires follow-up</span></div>
-<div class="task"><div class="tasktop"><div><h3>Obtain updated supplier quotations</h3><p>Owner: Green Bell Member 2</p></div><span class="pill late">2 days overdue</span></div><div class="meta"><span>Due: 01 Dec 2026</span><span>Progress: 70%</span></div><div class="reason"><b>Reason for delay</b>Supplier has not returned the revised quotations despite follow-up. The task cannot be finalised until the prices are confirmed.</div><div class="meta"><span>Next action: Contact an alternative supplier</span><span>Revised target: 05 Dec 2026</span></div></div>
+<div class="task" data-task-id="supplier-quotations" data-due="2026-12-01" data-status="in-progress"><div class="tasktop"><div><h3>Obtain updated supplier quotations</h3><p>Owner: Green Bell Member 2</p></div><span class="pill late">2 days overdue</span></div><div class="meta"><span>Due: 01 Dec 2026</span><span>Progress: 70%</span></div><div class="reason"><b>Reason for delay</b>Supplier has not returned the revised quotations despite follow-up. The task cannot be finalised until the prices are confirmed.</div><div class="meta"><span>Next action: Contact an alternative supplier</span><span>Revised target: 05 Dec 2026</span></div></div>
 <div class="task" data-task-id="site-inspection-notes" data-due="2026-12-02" data-status="in-progress"><div class="tasktop"><div><h3>Submit community site inspection notes</h3><p>Owner: Lonwabo</p></div><span class="pill late">1 day overdue</span></div><div class="meta"><span>Due: 02 Dec 2026</span><span>Progress: 40%</span></div><div class="reason" id="siteInspectionReasonPreview"><b>Reason for delay</b><span class="reason-empty">No explanation submitted yet. Open this task to provide one.</span></div><div class="meta" id="siteInspectionNextPreview"><span>Next action: Awaiting member update</span><span>Revised target: Not set</span></div></div>
 </article>
 </section>
@@ -58,6 +58,7 @@
 const commentStoreKey="greenBellTaskCommentsPreview";
 const accountName=localStorage.getItem("greenBellPreviewUserName")||"Lonwabo";
 let activeTaskTitle="";
+let activeTaskId="";
 function safeText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function readComments(){try{return JSON.parse(localStorage.getItem(commentStoreKey))||{}}catch(e){return {};}}
 function renderComments(){
@@ -86,11 +87,12 @@ function renderDelayPreview(){
 function openTask(card){
  const title=card.querySelector("h3")?.textContent?.trim()||"Task details";
  activeTaskTitle=title;
+ activeTaskId=card.dataset.taskId||"";
  document.getElementById("detailTitle").textContent=title;
  document.getElementById("detailCopy").textContent=card.innerText.trim();
  const delaySection=document.getElementById("delaySection");
  const overdue=isOverdue(card);
- delaySection.style.display=overdue?"block":"none";
+ delaySection.style.display=overdue&&activeTaskId?"block":"none";
  const saved=readDelayReasons()[card.dataset.taskId||""];
  document.getElementById("delaySaved").innerHTML=saved?'<div class="reason"><b>Submitted by '+safeText(saved.author)+' · '+safeText(saved.timestamp)+'</b>'+safeText(saved.reason)+'<p style="margin-top:7px"><b>Next action:</b> '+safeText(saved.next)+'</p><p style="margin-top:4px"><b>Revised completion:</b> '+safeText(formatDate(saved.revisedDate))+'</p></div>':'';
  document.getElementById("delayReason").value=saved?.reason||"";
@@ -108,8 +110,8 @@ document.getElementById("detailClose").addEventListener("click",()=>detailBackdr
 detailBackdrop.addEventListener("click",e=>{if(e.target===detailBackdrop)detailBackdrop.style.display="none"});
 document.getElementById("delayForm").addEventListener("submit",e=>{
  e.preventDefault();
- const card=document.querySelector('[data-task-id="site-inspection-notes"]');
- if(!card||!isOverdue(card)){alert("A delay explanation is only available after a task becomes overdue.");return;}
+ const card=document.querySelector("[data-task-id='"+activeTaskId+"']");
+ if(!card||!activeTaskId||!isOverdue(card)){alert("A delay explanation is only available after a task becomes overdue.");return;}
  const reason=document.getElementById("delayReason").value.trim();
  const next=document.getElementById("delayNext").value.trim();
  const revisedDate=document.getElementById("delayDate").value;
@@ -118,7 +120,7 @@ document.getElementById("delayForm").addEventListener("submit",e=>{
  all["site-inspection-notes"]={author:accountName,reason,next,revisedDate,timestamp:new Intl.DateTimeFormat("en-ZA",{timeZone:"Africa/Johannesburg",dateStyle:"medium",timeStyle:"short"}).format(new Date())};
  try{localStorage.setItem(delayStoreKey,JSON.stringify(all));}catch(err){alert("Unable to save this explanation in browser storage.");return;}
  renderDelayPreview();
- const saved=all["site-inspection-notes"];
+ const saved=all[activeTaskId];
  document.getElementById("delaySaved").innerHTML='<div class="reason"><b>Submitted by '+safeText(saved.author)+' · '+safeText(saved.timestamp)+'</b>'+safeText(saved.reason)+'<p style="margin-top:7px"><b>Next action:</b> '+safeText(saved.next)+'</p><p style="margin-top:4px"><b>Revised completion:</b> '+safeText(formatDate(saved.revisedDate))+'</p></div>';
 });
 document.getElementById("commentForm").addEventListener("submit",e=>{
