@@ -134,6 +134,9 @@ document.getElementById("reviewQueueList").addEventListener("click",e=>{
    record.status="Approved";record.progress=100;record.completedAt=now;
    record.history.push({event:"Approved and completed",at:now,by:record.reviewedBy,feedback});
  }else{
+   const today=new Date();today.setHours(0,0,0,0);const selectedDue=due?new Date(due+"T00:00:00"):null;
+   if(selectedDue&&selectedDue<today){alert("The revised deadline must be today or a future date.");return;}
+   if(record.dueDate&&new Date(record.dueDate+"T00:00:00")<today&&!due){alert("This task is already overdue. Set a new deadline before returning it.");return;}
    record.status="Returned for rework";record.progress=0;
    if(due)record.dueDate=due;
    record.history.push({event:"Returned for rework",at:now,by:record.reviewedBy,feedback,dueDate:record.dueDate});
