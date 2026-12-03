@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#285b27">
+  <meta name="description" content="Green Bell NPC member workspace.">
+  <title>Workspace | Green Bell NPC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#438116;--deep:#285b27;--soft:#edf3e8;--paper:#f8f9f5;--surface:#fff;--ink:#20271b;--muted:#778071;--line:#e7ebe2;--amber:#a96c19;--amber-bg:#fbf2e3;--blue:#426b9c;--blue-bg:#edf3fa;--shadow:0 18px 55px rgba(40,55,28,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.55}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+    .preview-ribbon{background:#243c22;color:#eaf2e5;text-align:center;padding:8px 16px;font-size:11px;letter-spacing:.04em}.preview-ribbon strong{color:#b8d79b;margin-right:7px}
+    .app{max-width:1440px;margin:auto;min-height:100vh}.topbar{height:78px;padding:0 5.5%;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.9);border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px}.brand-mark{width:37px;height:37px;display:grid;place-items:center;background:var(--green);color:white;border-radius:12px 12px 12px 4px;font:800 12px Manrope}.brand-name{font:800 16px Manrope;letter-spacing:-.6px}.brand-name small{display:block;color:var(--green);font:700 9px "DM Sans";letter-spacing:2.5px;text-transform:uppercase}
+    .top-actions{display:flex;align-items:center;gap:18px}.site-link{font-size:12px;font-weight:700;color:var(--muted)}.site-link:hover{color:var(--green)}.preview-label{padding:6px 10px;border-radius:30px;background:var(--soft);color:var(--green);font-size:10px;font-weight:700}
+    .login-wrap{min-height:calc(100vh - 110px);display:grid;grid-template-columns:1fr 430px;align-items:center;gap:8%;padding:70px 9%}.login-intro{max-width:590px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--soft)}
+    h1,h2,h3,p{margin-top:0}.login-intro h1{font:800 clamp(44px,6vw,72px)/1.05 Manrope;letter-spacing:-.065em;margin:22px 0}.login-intro h1 em{color:var(--green);font-style:normal}.login-intro>p{max-width:480px;color:var(--muted);font-size:15px}.feature-list{display:grid;gap:16px;margin-top:36px}.feature{display:flex;align-items:center;gap:13px;font-size:13px;color:#56604f}.feature-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:var(--soft);color:var(--green);font-size:16px}
+    .login-card{padding:34px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.login-card h2{font:800 23px Manrope;letter-spacing:-.7px;margin:0 0 6px}.subtext{font-size:12px;color:var(--muted);margin-bottom:27px}.field{display:grid;gap:7px;margin-bottom:17px}.field label{font-size:11px;font-weight:700;color:#50594a}.field input{width:100%;height:46px;padding:0 13px;border:1px solid #dfe5d9;border-radius:6px;background:#fff;color:var(--ink);outline:none}.field input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--soft)}.primary{width:100%;border:0;border-radius:6px;background:var(--green);color:white;padding:13px 18px;font-weight:700;font-size:12px;transition:.2s}.primary:hover{background:var(--deep);transform:translateY(-1px)}.demo-btn{width:100%;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:12px;font-weight:700}.demo-btn:hover{border-color:var(--green);color:var(--green)}.login-note{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:10px;line-height:1.6;color:var(--muted);text-align:center}.notice{display:none;margin-top:13px;padding:10px 12px;background:var(--amber-bg);color:#805419;border-radius:6px;font-size:11px}
+    .dashboard{display:none;padding:38px 5.5% 70px}.dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:28px}.dash-head h1{font:800 32px Manrope;letter-spacing:-1.4px;margin:8px 0 5px}.dash-head p{font-size:13px;color:var(--muted);margin:0}.member-chip{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:30px;background:#fff;font-size:11px;font-weight:700}.avatar{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--green);font-weight:800}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:25px}.stat{padding:19px 20px;background:#fff;border:1px solid var(--line);border-radius:8px}.stat-label{font-size:10px;color:var(--muted);font-weight:600}.stat-value{font:800 27px Manrope;letter-spacing:-1px;margin-top:6px}.stat-foot{font-size:10px;color:var(--muted);margin-top:3px}
+    .dash-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.panel-head h2{font:800 16px Manrope;margin:0}.panel-head span{font-size:10px;color:var(--muted)}.task{padding:17px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0;padding-top:2px}.task-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.task h3{font:700 13px Manrope;margin:0 0 5px}.task p{font-size:11px;color:var(--muted);margin:0}.status{white-space:nowrap;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:700}.status.progress{background:var(--blue-bg);color:var(--blue)}.status.pending{background:var(--amber-bg);color:var(--amber)}.status.done{background:var(--soft);color:var(--green)}.task-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;font-size:10px;color:var(--muted)}.task-actions{display:flex;gap:8px;margin-top:12px}.small-btn{border:1px solid var(--line);border-radius:5px;background:#fff;padding:7px 10px;font-size:10px;font-weight:700;color:#53604c}.small-btn:hover{border-color:var(--green);color:var(--green)}.small-btn.green{background:var(--soft);border-color:var(--soft);color:var(--green)}
+    .side-panel{display:grid;align-content:start;gap:16px}.progress-card{background:var(--deep);color:#fff;border-radius:8px;padding:22px}.progress-card .muted{color:#d1dfc9;font-size:11px}.progress-number{font:800 34px Manrope;margin:9px 0}.bar{height:6px;border-radius:10px;background:rgba(255,255,255,.2);overflow:hidden}.bar span{display:block;width:65%;height:100%;background:#b8d79b;border-radius:10px}.progress-card small{display:block;margin-top:10px;color:#d1dfc9;font-size:10px}.activity-item{display:flex;gap:11px;padding:12px 0;border-top:1px solid var(--line)}.activity-item:first-of-type{border-top:0}.activity-dot{width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--green);flex:0 0 auto}.activity-item p{font-size:11px;margin:0;color:#50594a}.activity-item small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+    .footer-note{text-align:center;color:#92998b;font-size:10px;margin-top:28px}.back-login{border:0;background:none;color:var(--muted);font-size:11px;font-weight:700}.back-login:hover{color:var(--green)}
+    .modal-backdrop{display:none;position:fixed;inset:0;z-index:10;background:rgba(19,29,16,.45);padding:20px;align-items:center;justify-content:center}.modal{width:min(100%,480px);padding:25px;background:#fff;border-radius:10px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h2{font:800 19px Manrope;margin:0}.close{border:0;background:var(--soft);width:30px;height:30px;border-radius:50%;font-size:18px;color:var(--green)}.modal label{display:block;font-size:11px;font-weight:700;margin:13px 0 6px}.modal textarea,.modal input[type=file]{width:100%;border:1px solid #dfe5d9;border-radius:6px;padding:11px;font-size:12px}.modal textarea{min-height:110px;resize:vertical}.modal .primary{margin-top:15px}.modal-help{font-size:10px;color:var(--muted);margin:10px 0 0}
+    @media(max-width:850px){.login-wrap{grid-template-columns:1fr 390px;gap:4%;padding:55px 5%}.stats{grid-template-columns:repeat(2,1fr)}.dash-grid{grid-template-columns:1fr}.side-panel{grid-template-columns:1fr 1fr}.progress-card{grid-row:span 2}}
+    @media(max-width:650px){.topbar{height:68px;padding:0 18px}.site-link{font-size:10px}.login-wrap{display:flex;flex-direction:column;align-items:stretch;gap:35px;padding:48px 20px}.login-intro h1{font-size:49px}.feature-list{grid-template-columns:1fr 1fr;gap:12px}.feature{font-size:10px;align-items:flex-start}.feature-icon{flex:0 0 32px;width:32px;height:32px}.login-card{padding:25px}.dashboard{padding:30px 17px 60px}.dash-head{align-items:flex-start}.dash-head h1{font-size:26px}.member-chip{font-size:0;padding:6px}.member-chip .avatar{font-size:11px}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:23px}.side-panel{grid-template-columns:1fr}.progress-card{grid-row:auto}.task-top{gap:7px}.task-meta{align-items:flex-start;flex-direction:column}.preview-label{font-size:9px}}
+  </style>
+</head>
+<body>
+  <div class="preview-ribbon"><strong>PREVIEW ENVIRONMENT</strong> This is a visual demonstration. Sign-in, task data and file storage are not connected yet.</div>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Green Bell NPC home"><span class="brand-mark">GB</span><span class="brand-name">green bell<small>member workspace</small></span></a>
+      <div class="top-actions"><span class="preview-label">MEMBER PORTAL</span><a class="site-link" href="/">← Back to website</a></div>
+    </header>
+
+    <main>
+      <section class="login-wrap" id="loginView">
+        <div class="login-intro">
+          <span class="eyebrow"><span class="dot"></span> Green Bell NPC · Internal workspace</span>
+          <h1>Good work<br>grows <em>together.</em></h1>
+          <p>A shared space for Green Bell members to receive assignments, track deadlines, share supporting resources and report progress.</p>
+          <div class="feature-list">
+            <div class="feature"><span class="feature-icon">✓</span><span>Know what needs to get done</span></div>
+            <div class="feature"><span class="feature-icon">◷</span><span>Keep track of deadlines</span></div>
+            <div class="feature"><span class="feature-icon">↥</span><span>Submit files and resources</span></div>
+            <div class="feature"><span class="feature-icon">↗</span><span>Report progress to the team</span></div>
+          </div>
+        </div>
+        <div class="login-card">
+          <h2>Member sign in</h2>
+          <p class="subtext">Sign in to access your Green Bell workspace.</p>
+          <form id="loginForm">
+            <div class="field"><label for="email">Email address</label><input id="email" type="email" placeholder="you@greenbellnpc.co.za" autocomplete="username" required></div>
+            <div class="field"><label for="password">Password</label><input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+            <button class="primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          </form>
+          <button class="demo-btn" id="previewBtn" type="button">Explore workspace preview</button>
+          <div class="notice" id="loginNotice">Authentication is not connected in this preview. Use “Explore workspace preview” to view the sample member dashboard.</div>
+          <p class="login-note">Access is intended for authorised Green Bell NPC members. Account registration and password recovery will be added during the database setup.</p>
+        </div>
+      </section>
+
+      <section class="dashboard" id="dashboardView">
+        <div class="dash-head">
+          <div><span class="eyebrow"><span class="dot"></span> Member workspace · Demo view</span><h1>Good morning, Thando.</h1><p>Here’s what’s happening with your assigned work.</p></div>
+          <div class="member-chip"><span class="avatar">TM</span> Thando M. <span class="preview-label">MEMBER</span></div>
+        </div>
+        <div class="stats">
+          <article class="stat"><div class="stat-label">Assigned to you</div><div class="stat-value">06</div><div class="stat-foot">Across active projects</div></article>
+          <article class="stat"><div class="stat-label">In progress</div><div class="stat-value">03</div><div class="stat-foot">Currently being worked on</div></article>
+          <article class="stat"><div class="stat-label">Completed</div><div class="stat-value">02</div><div class="stat-foot">Submitted for review</div></article>
+          <article class="stat"><div class="stat-label">Due this week</div><div class="stat-value">02</div><div class="stat-foot">Keep an eye on deadlines</div></article>
+        </div>
+        <div class="dash-grid">
+          <section class="panel">
+            <div class="panel-head"><h2>My assigned tasks</h2><span>Sample tasks · 6 total</span></div>
+            <article class="task">
+              <div class="task-top"><div><h3>Prepare the weekly garden activity report</h3><p>Community Pilot Gardens · Compile activities, outcomes and challenges.</p></div><span class="status progress">In progress</span></div>
+              <div class="task-meta"><span>Due 05 December 2026</span><span>Progress: 60%</span></div><div class="task-actions"><button class="small-btn green" data-action="report" data-task="Prepare the weekly garden activity report">Update progress</button><button class="small-btn" data-action="upload" data-task="Prepare the weekly garden activity report">Upload resources</button></div>
+            </article>
+            <article class="task">
+              <div class="task-top"><div><h3>Collect and organise garden photographs</h3><p>Communications · Select clear photographs from the latest activities.</p></div><span class="status pending">Not started</span></div>
+              <div class="task-meta"><span>Due 07 December 2026</span><span>Progress: 0%</span></div><div class="task-actions"><button class="small-btn green" data-action="report" data-task="Collect and organise garden photographs">Update progress</button><button class="small-btn" data-action="upload" data-task="Collect and organise garden photographs">Upload resources</button></div>
+            </article>
+            <article class="task">
+              <div class="task-top"><div><h3>Document seedling development</h3><p>Agriculture · Record growth observations and attach supporting images.</p></div><span class="status progress">In progress</span></div>
+              <div class="task-meta"><span>Due 09 December 2026</span><span>Progress: 35%</span></div><div class="task-actions"><button class="small-btn green" data-action="report" data-task="Document seedling development">Update progress</button><button class="small-btn" data-action="upload" data-task="Document seedling development">Upload resources</button></div>
+            </article>
+            <article class="task">
+              <div class="task-top"><div><h3>Review community garden supply list</h3><p>Operations · Check quantities and identify outstanding materials.</p></div><span class="status done">Submitted</span></div>
+              <div class="task-meta"><span>Submitted 01 December 2026</span><span>Awaiting review</span></div>
+            </article>
+          </section>
+          <aside class="side-panel">
+            <section class="progress-card"><div class="muted">YOUR OVERALL PROGRESS</div><div class="progress-number">65%</div><div class="bar"><span></span></div><small>2 of 6 assigned tasks completed or submitted</small></section>
+            <section class="panel"><div class="panel-head"><h2>Recent activity</h2></div>
+              <div class="activity-item"><span class="activity-dot"></span><p>Your garden supply list was submitted.<small>Yesterday · 14:20</small></p></div>
+              <div class="activity-item"><span class="activity-dot"></span><p>A new task was assigned to you.<small>01 Dec · 09:15</small></p></div>
+              <div class="activity-item"><span class="activity-dot"></span><p>Your activity report deadline is approaching.<small>01 Dec · 08:00</small></p></div>
+            </section>
+            <section class="panel"><div class="panel-head"><h2>Workspace guidelines</h2></div><p style="font-size:11px;color:var(--muted);margin:0">Keep task updates clear and timely. Attach relevant documents, photographs or other requested resources, and report any delays or support you need.</p></section>
+          </aside>
+        </div>
+        <div class="footer-note">Green Bell NPC · Member workspace preview <button class="back-login" id="signOutBtn" type="button">· Return to sign in</button></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal"><div class="modal-head"><h2 id="modalTitle">Update task</h2><button class="close" id="closeModal" type="button" aria-label="Close">×</button></div><div id="modalBody"></div></div>
+  </div>
+  <script>
+    const loginView=document.getElementById('loginView');
+    const dashboardView=document.getElementById('dashboardView');
+    const notice=document.getElementById('loginNotice');
+    function showDashboard(){loginView.style.display='none';dashboardView.style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+    function showLogin(){dashboardView.style.display='none';loginView.style.display='grid';window.scrollTo({top:0,behavior:'smooth'});}
+    document.getElementById('previewBtn').addEventListener('click',showDashboard);
+    document.getElementById('signOutBtn').addEventListener('click',showLogin);
+    document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();notice.style.display='block';});
+    const backdrop=document.getElementById('modalBackdrop'),modalBody=document.getElementById('modalBody'),modalTitle=document.getElementById('modalTitle');
+    function closeModal(){backdrop.style.display='none';}
+    document.getElementById('closeModal').addEventListener('click',closeModal);
+    backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal();});
+    document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
+      const task=button.dataset.task,action=button.dataset.action;
+      modalTitle.textContent=action==='report'?'Report task progress':'Upload task resources';
+      modalBody.innerHTML=action==='report'
+        ? '<p style="font-size:12px;color:#778071">Task: <strong>'+task+'</strong></p><label for="progressStatus">Progress update</label><textarea id="progressStatus" placeholder="Describe what you have completed, what is outstanding, and whether you need support."></textarea><label for="progressPercent">Completion percentage</label><input id="progressPercent" type="number" min="0" max="100" placeholder="e.g. 60"><button class="primary" type="button" id="demoSubmit">Submit progress update</button><p class="modal-help">Preview only. Updates will be saved to the workspace once the database is connected.</p>'
+        : '<p style="font-size:12px;color:#778071">Task: <strong>'+task+'</strong></p><label for="resourceFiles">Choose files</label><input id="resourceFiles" type="file" multiple><label for="resourceNote">Note (optional)</label><textarea id="resourceNote" placeholder="Add a note about these files..."></textarea><button class="primary" type="button" id="demoSubmit">Submit resources</button><p class="modal-help">Preview only. Files are not uploaded or stored. R2 storage will be connected in a later phase.</p>';
+      backdrop.style.display='flex';
+      document.getElementById('demoSubmit').addEventListener('click',()=>{alert('This is a preview. Task updates and uploads will be enabled when the workspace backend is connected.');});
+    }));
+  </script>
+</body>
+</html>
