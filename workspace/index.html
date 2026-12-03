@@ -27,7 +27,9 @@
     .modal-backdrop{display:none;position:fixed;inset:0;z-index:10;background:rgba(19,29,16,.45);padding:20px;align-items:center;justify-content:center}.modal{width:min(100%,480px);padding:25px;background:#fff;border-radius:10px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h2{font:800 19px Manrope;margin:0}.close{border:0;background:var(--soft);width:30px;height:30px;border-radius:50%;font-size:18px;color:var(--green)}.modal label{display:block;font-size:11px;font-weight:700;margin:13px 0 6px}.modal textarea,.modal input[type=file]{width:100%;border:1px solid #dfe5d9;border-radius:6px;padding:11px;font-size:12px}.modal textarea{min-height:110px;resize:vertical}.modal .primary{margin-top:15px}.modal-help{font-size:10px;color:var(--muted);margin:10px 0 0}
     @media(max-width:850px){.login-wrap{grid-template-columns:1fr 390px;gap:4%;padding:55px 5%}.stats{grid-template-columns:repeat(2,1fr)}.dash-grid{grid-template-columns:1fr}.side-panel{grid-template-columns:1fr 1fr}.progress-card{grid-row:span 2}}
     @media(max-width:650px){.topbar{height:68px;padding:0 18px}.site-link{font-size:10px}.login-wrap{display:flex;flex-direction:column;align-items:stretch;gap:35px;padding:48px 20px}.login-intro h1{font-size:49px}.feature-list{grid-template-columns:1fr 1fr;gap:12px}.feature{font-size:10px;align-items:flex-start}.feature-icon{flex:0 0 32px;width:32px;height:32px}.login-card{padding:25px}.dashboard{padding:30px 17px 60px}.dash-head{align-items:flex-start}.dash-head h1{font-size:26px}.member-chip{font-size:0;padding:6px}.member-chip .avatar{font-size:11px}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:23px}.side-panel{grid-template-columns:1fr}.progress-card{grid-row:auto}.task-top{gap:7px}.task-meta{align-items:flex-start;flex-direction:column}.preview-label{font-size:9px}}
-  </style>
+  
+    .report-panel{margin-top:22px}.report-intro{font-size:11px;color:var(--muted);margin:-5px 0 18px}.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.report-field{display:grid;gap:6px}.report-field.full{grid-column:1/-1}.report-field label{font-size:10px;font-weight:700;color:#50594a}.report-field input,.report-field select,.report-field textarea{width:100%;border:1px solid #dfe5d9;border-radius:6px;padding:10px 11px;background:#fff;color:var(--ink);font:12px "DM Sans",sans-serif}.report-field textarea{min-height:88px;resize:vertical}.report-submit{margin-top:14px;border:0;border-radius:6px;background:var(--green);color:#fff;padding:11px 16px;font-size:11px;font-weight:700}.report-list{display:grid;gap:9px;margin-top:17px}.report-entry{padding:12px;border:1px solid var(--line);border-radius:7px;background:#fbfcf9}.report-entry b{font:700 12px Manrope}.report-entry p{font-size:11px;color:var(--muted);margin:5px 0}.report-entry small{font-size:9px;color:var(--muted)}.report-success{display:none;margin-top:10px;padding:9px 11px;border-radius:6px;background:var(--soft);color:var(--green);font-size:11px;font-weight:700}@media(max-width:650px){.report-grid{grid-template-columns:1fr}.report-field.full{grid-column:auto}}
+</style>
 </head>
 <body>
   <div class="preview-ribbon"><strong>PREVIEW ENVIRONMENT</strong> This is a visual demonstration. Sign-in, task data and file storage are not connected yet.</div>
@@ -105,6 +107,20 @@
             <section class="panel"><div class="panel-head"><h2>Workspace guidelines</h2></div><p style="font-size:11px;color:var(--muted);margin:0">Keep task updates clear and timely. Attach relevant documents, photographs or other requested resources, and report any delays or support you need.</p></section>
           </aside>
         </div>
+
+        <section class="panel report-panel" id="memberIssueReport">
+          <div class="panel-head"><h2>Report an issue or update</h2><span>Member reporting</span></div>
+          <p class="report-intro">Let management know about delays, blockers, resource needs or other matters affecting your work. You can also report a general concern that is not linked to a task.</p>
+          <form id="memberIssueForm"><div class="report-grid">
+            <div class="report-field"><label for="memberIssueType">Type of report *</label><select id="memberIssueType" required><option value="Delay">Delay / missed deadline</option><option value="Blocker">Blocker preventing progress</option><option value="Resource request">Resource or support request</option><option value="General update">General update or concern</option></select></div>
+            <div class="report-field"><label for="memberIssuePriority">Priority</label><select id="memberIssuePriority"><option>Normal</option><option>High</option><option>Urgent</option><option>Low</option></select></div>
+            <div class="report-field"><label for="memberIssueTask">Related task</label><select id="memberIssueTask"><option value="">General / not task-specific</option><option>Prepare the weekly garden activity report</option><option>Collect and organise garden photographs</option><option>Document seedling development</option><option>Review community garden supply list</option></select></div>
+            <div class="report-field"><label for="memberIssueTitle">Short title *</label><input id="memberIssueTitle" maxlength="120" required placeholder="Briefly describe the issue"></div>
+            <div class="report-field full"><label for="memberIssueDescription">What happened? *</label><textarea id="memberIssueDescription" maxlength="2000" required placeholder="Explain the delay, blocker, concern or update..."></textarea></div>
+            <div class="report-field full"><label for="memberIssueSupport">What action or support is needed?</label><textarea id="memberIssueSupport" maxlength="1200" placeholder="Tell management what would help resolve this."></textarea></div>
+          </div><button class="report-submit" type="submit">Submit report ↗</button><div class="report-success" id="memberIssueSuccess" role="status">Your report has been saved in this browser preview.</div></form>
+          <div class="report-list" id="memberIssueHistory"></div>
+        </section>
         <div class="footer-note">Green Bell NPC · Member workspace preview <button class="back-login" id="signOutBtn" type="button">· Return to sign in</button></div>
       </section>
     </main>
@@ -114,6 +130,25 @@
     <div class="modal"><div class="modal-head"><h2 id="modalTitle">Update task</h2><button class="close" id="closeModal" type="button" aria-label="Close">×</button></div><div id="modalBody"></div></div>
   </div>
   <script>
+
+    const managementStoreKey="greenBellManagementReportsPreview";
+    const previewAccountName=localStorage.getItem("greenBellPreviewUserName")||"Lonwabo";
+    function readManagementReports(){try{return JSON.parse(localStorage.getItem(managementStoreKey))||[]}catch(e){return [];}}
+    function safeReportText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+    function renderMemberIssueHistory(){
+      const mine=readManagementReports().filter(item=>item.source==="Member"&&item.reportedBy===previewAccountName).slice().reverse();
+      document.getElementById("memberIssueHistory").innerHTML=mine.length?'<div style="font-size:10px;font-weight:700;color:#50594a">Your recent submissions</div>'+mine.map(item=>'<article class="report-entry"><b>'+safeReportText(item.title)+'</b><p>'+safeReportText(item.type)+' · '+safeReportText(item.status)+' · '+safeReportText(item.description)+'</p><small>'+safeReportText(item.reportedAt)+' · '+safeReportText(item.priority)+' priority</small></article>').join(""):'<p style="font-size:10px;color:var(--muted);margin:0">You have not submitted any reports in this preview yet.</p>';
+    }
+    document.getElementById("memberIssueForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      const entry={id:"issue-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),source:"Member",reportedBy:previewAccountName,type:document.getElementById("memberIssueType").value,priority:document.getElementById("memberIssuePriority").value,task:document.getElementById("memberIssueTask").value,title:document.getElementById("memberIssueTitle").value.trim(),description:document.getElementById("memberIssueDescription").value.trim(),requestedSupport:document.getElementById("memberIssueSupport").value.trim(),reportedAt:new Intl.DateTimeFormat("en-ZA",{timeZone:"Africa/Johannesburg",dateStyle:"medium",timeStyle:"short"}).format(new Date()),dateKey:new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Johannesburg"}).format(new Date()),status:"Open",managementNotes:"",actionOwner:"",targetDate:""};
+      if(!entry.title||!entry.description)return;
+      const all=readManagementReports();all.push(entry);
+      try{localStorage.setItem(managementStoreKey,JSON.stringify(all));}catch(err){alert("Unable to save this report in browser storage.");return;}
+      e.target.reset();document.getElementById("memberIssueSuccess").style.display="block";renderMemberIssueHistory();
+    });
+    renderMemberIssueHistory();
+
     const loginView=document.getElementById('loginView');
     const dashboardView=document.getElementById('dashboardView');
     const notice=document.getElementById('loginNotice');
