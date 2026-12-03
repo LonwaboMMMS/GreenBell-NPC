@@ -1,0 +1,21 @@
+{
+  "id": "/workspace/",
+  "name": "Green Bell NPC Workspace",
+  "short_name": "Green Bell",
+  "description": "Green Bell NPC member and administration workspace.",
+  "start_url": "/workspace/",
+  "scope": "/workspace/",
+  "display": "standalone",
+  "background_color": "#f7f8f4",
+  "theme_color": "#285b27",
+  "orientation": "portrait",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "/workspace/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
