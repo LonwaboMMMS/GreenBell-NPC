@@ -16,6 +16,8 @@ main{max-width:1440px;margin:auto;padding:38px 5.5% 70px}.heading{display:flex;j
 .modal-backdrop{display:none;position:fixed;inset:0;z-index:30;background:rgba(20,30,17,.5);padding:18px;align-items:center;justify-content:center}.detail-modal{width:min(100%,520px);max-height:85vh;overflow:auto;background:#fff;border-radius:10px;padding:23px;box-shadow:0 18px 55px rgba(40,55,28,.15)}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.modal-head h2{font:800 18px Manrope;margin:0}.close-detail{border:0;border-radius:50%;width:31px;height:31px;background:var(--soft);color:var(--green);font-size:20px}.detail-line{padding:10px 12px;background:var(--paper);border-radius:6px;margin:7px 0;font-size:11px;color:var(--muted)}
 
 .report-admin{margin-top:18px}.report-admin .intro{font-size:11px;color:var(--muted);margin:-5px 0 16px}.report-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.report-form-grid .field.full{grid-column:1/-1}.report-form-grid .field{margin:0}.report-form-grid input,.report-form-grid select,.report-form-grid textarea{width:100%;border:1px solid #dfe5d9;border-radius:6px;padding:10px 11px;background:#fff;color:var(--ink);font:12px "DM Sans",sans-serif}.report-form-grid textarea{min-height:85px;resize:vertical}.report-submit{margin-top:14px;border:0;border-radius:6px;background:var(--green);color:#fff;padding:11px 16px;font-size:11px;font-weight:700}.report-feedback{display:none;margin-top:10px;padding:9px 11px;border-radius:6px;background:var(--soft);color:var(--green);font-size:11px;font-weight:700}.report-admin-list{display:grid;gap:9px;margin-top:16px}.report-admin-entry{padding:12px;border:1px solid var(--line);border-radius:7px;background:#fbfcf9}.report-admin-entry b{font:700 12px Manrope}.report-admin-entry p{font-size:11px;color:var(--muted);margin:5px 0}.report-admin-entry small{font-size:9px;color:var(--muted)}@media(max-width:650px){.report-form-grid{grid-template-columns:1fr}.report-form-grid .field.full{grid-column:auto}}
+
+.review-queue{margin-top:17px}.review-card{padding:16px 0;border-top:1px solid var(--line)}.review-card:first-child{border-top:0}.review-card h3{font:700 13px Manrope;margin:0 0 5px}.review-card p{font-size:11px;color:var(--muted);margin:5px 0}.review-fields{display:grid;grid-template-columns:1fr 180px;gap:9px;margin-top:10px}.review-fields textarea,.review-fields input{width:100%;padding:9px;border:1px solid #dfe5d9;border-radius:6px;font:11px "DM Sans"}.review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.review-actions button{border:0;border-radius:5px;padding:9px 12px;font-size:10px;font-weight:700;cursor:pointer}.approve-review{background:#eaf3e4;color:#356d1d}.return-review{background:#fbf2e3;color:#875719}.review-empty{font-size:11px;color:var(--muted);padding:12px 0}@media(max-width:650px){.review-fields{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -52,6 +54,7 @@ main{max-width:1440px;margin:auto;padding:38px 5.5% 70px}.heading{display:flex;j
 <section class="panel" style="margin-top:17px"><div class="panel-head"><h2>Tasks created</h2><span id="taskCountLabel">3 assignments</span></div><div class="task-list" id="taskList"></div></section>
 <div class="modal-backdrop" id="taskDetailBackdrop" role="dialog" aria-modal="true"><div class="detail-modal"><div class="modal-head"><h2 id="taskDetailTitle">Task details</h2><button class="close-detail" id="closeTaskDetail" type="button">×</button></div><div id="taskDetailBody"></div></div></div>
 
+<section class="panel review-queue" id="taskReviewQueue"><div class="panel-head"><h2>Task submissions for review</h2><span id="reviewQueueCount">0 awaiting review</span></div><p class="intro">Review the member's submitted work and supporting evidence. A task only becomes officially complete after an admin approves it. If returned, provide clear feedback and a new deadline where needed.</p><div id="reviewQueueList"><div class="review-empty">No tasks have been submitted for review yet.</div></div></section>
 <section class="panel report-admin" id="adminIssueReporting"><div class="panel-head"><h2>Management issues & updates</h2><span>Admin reporting</span></div><p class="intro">Record operational delays, blockers, management decisions and follow-up actions. Member submissions from the main workspace will also appear in this shared preview register.</p>
 <form id="adminIssueForm"><div class="report-form-grid">
 <div class="field"><label for="adminIssueType">Report type *</label><select id="adminIssueType" required><option>Management note</option><option>Operational blocker</option><option>Delay / missed deadline</option><option>Resource request</option><option>General update</option></select></div>
@@ -108,5 +111,39 @@ function openTaskDetails(task){
 
 document.getElementById("taskForm").addEventListener("submit",e=>{e.preventDefault();const t={title:document.getElementById("title").value.trim(),description:document.getElementById("description").value.trim(),assignee:document.getElementById("assignee").value,category:document.getElementById("category").value.trim(),due:document.getElementById("due").value,priority:document.getElementById("priority").value,duration:document.getElementById("duration").value.trim(),files:document.getElementById("needsFiles").checked,updates:document.getElementById("needsUpdate").checked};tasks.unshift(t);save();render();e.target.reset();document.getElementById("needsUpdate").checked=true;const n=document.getElementById("createdNotice");n.style.display="block";setTimeout(()=>n.style.display="none",3500)});
 render();
+
+const reviewStoreKey="greenBellTaskReviewWorkflowPreview";
+function readTaskReviews(){try{return JSON.parse(localStorage.getItem(reviewStoreKey))||{}}catch(e){return {};}}
+function saveTaskReviews(data){localStorage.setItem(reviewStoreKey,JSON.stringify(data));}
+function renderReviewQueue(){
+ const records=readTaskReviews(),items=Object.values(records).filter(item=>item.status==="Under review").reverse();
+ document.getElementById("reviewQueueCount").textContent=items.length+" awaiting review";
+ document.getElementById("reviewQueueList").innerHTML=items.length?items.map(item=>'<article class="review-card" data-review-id="'+safeIssueText(item.id)+'"><h3>'+safeIssueText(item.title)+'</h3><p>Submitted by '+safeIssueText(item.submittedBy)+' · '+safeIssueText(item.submittedAt)+' · Current deadline: '+safeIssueText(item.dueDate||"Not set")+'</p><div class="review-fields"><textarea class="review-feedback" maxlength="2000" placeholder="Review feedback: explain what passed or what needs to be corrected..." required></textarea><input class="review-due" type="date" value="'+safeIssueText(item.dueDate||"")+'" aria-label="Revised deadline if returned"></div><div class="review-actions"><button type="button" class="approve-review" data-review-decision="approve">Approve and complete</button><button type="button" class="return-review" data-review-decision="return">Return for rework</button></div><p>Returning the task resets member progress to 0%. Set a revised deadline only if the original deadline needs to change.</p></article>').join(""):'<div class="review-empty">No tasks are currently awaiting review.</div>';
+}
+document.getElementById("reviewQueueList").addEventListener("click",e=>{
+ const button=e.target.closest("[data-review-decision]");if(!button)return;
+ const card=button.closest("[data-review-id]"),id=card.dataset.reviewId,records=readTaskReviews(),record=records[id];
+ if(!record)return;
+ const feedback=card.querySelector(".review-feedback").value.trim();
+ const due=card.querySelector(".review-due").value;
+ if(!feedback){alert("Please enter review feedback before recording a decision.");return;}
+ const now=new Intl.DateTimeFormat("en-ZA",{timeZone:"Africa/Johannesburg",dateStyle:"medium",timeStyle:"short"}).format(new Date());
+ record.feedback=feedback;record.reviewedBy=localStorage.getItem("greenBellPreviewUserName")||"Lonwabo";record.reviewedAt=now;
+ record.history=record.history||[];
+ if(button.dataset.reviewDecision==="approve"){
+   record.status="Approved";record.progress=100;record.completedAt=now;
+   record.history.push({event:"Approved and completed",at:now,by:record.reviewedBy,feedback});
+ }else{
+   record.status="Returned for rework";record.progress=0;
+   if(due)record.dueDate=due;
+   record.history.push({event:"Returned for rework",at:now,by:record.reviewedBy,feedback,dueDate:record.dueDate});
+ }
+ records[id]=record;
+ try{saveTaskReviews(records);}catch(err){alert("Unable to save this review decision in browser storage.");return;}
+ renderReviewQueue();
+ alert(button.dataset.reviewDecision==="approve"?"Task approved and marked officially complete.":"Task returned to the member. Progress has reset to 0% and the task can be resubmitted.");
+});
+renderReviewQueue();
+window.addEventListener("storage",e=>{if(e.key===reviewStoreKey)renderReviewQueue();});
 </script>
 </body></html>
