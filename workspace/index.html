@@ -66,8 +66,8 @@
 
       <section class="dashboard" id="dashboardView">
         <div class="dash-head">
-          <div><span class="eyebrow"><span class="dot"></span> Member workspace · Demo view</span><h1>Good morning, Thando.</h1><p>Here’s what’s happening with your assigned work.</p></div>
-          <div class="member-chip"><span class="avatar">TM</span> Thando M. <span class="preview-label">MEMBER</span></div>
+          <div><span class="eyebrow"><span class="dot"></span> Member workspace · Demo view</span><h1 id="greeting">Good morning, Lonwabo.</h1><p>Here’s what’s happening with your assigned work.</p></div>
+          <div class="member-chip"><span class="avatar">LM</span> Lonwabo <span class="preview-label">MEMBER</span></div>
         </div>
         <div class="stats">
           <article class="stat"><div class="stat-label">Assigned to you</div><div class="stat-value">06</div><div class="stat-foot">Across active projects</div></article>
@@ -117,7 +117,15 @@
     const loginView=document.getElementById('loginView');
     const dashboardView=document.getElementById('dashboardView');
     const notice=document.getElementById('loginNotice');
-    function showDashboard(){loginView.style.display='none';dashboardView.style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+    function updateGreeting(){
+      const hourText=new Intl.DateTimeFormat('en-ZA',{timeZone:'Africa/Johannesburg',hour:'2-digit',hourCycle:'h23'}).format(new Date());
+      const hour=Number(hourText);
+      const greeting=hour>=5&&hour<12?'Good morning':hour>=12&&hour<17?'Good afternoon':'Good evening';
+      document.getElementById('greeting').textContent=greeting+', Lonwabo.';
+    }
+    updateGreeting();
+    setInterval(updateGreeting,60000);
+    function showDashboard(){updateGreeting();loginView.style.display='none';dashboardView.style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
     function showLogin(){dashboardView.style.display='none';loginView.style.display='grid';window.scrollTo({top:0,behavior:'smooth'});}
     document.getElementById('previewBtn').addEventListener('click',showDashboard);
     document.getElementById('signOutBtn').addEventListener('click',showLogin);
