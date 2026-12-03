@@ -205,7 +205,7 @@
         const submit=card.querySelector("[data-review-submit]");
         if(!record){if(submit)submit.disabled=false;note.innerHTML="<strong>Not submitted for review</strong>Submit the task when all required work and supporting files are ready.";return;}
         if(record.status==="Under review"){
-          if(status){status.textContent="Under review";status.className="status pending";}
+          if(status){status.textContent="Under review";status.className="status pending";}if(meta){const spans=meta.querySelectorAll("span");if(spans[1])spans[1].textContent="Progress: 100%";}
           note.innerHTML="<strong>Awaiting admin review</strong>Submitted "+safeReportText(record.submittedAt||"")+". You can add comments while the admin reviews it.";
           const fill=card.querySelector(".task-progress-track span");if(fill)fill.style.width="100%";if(submit){submit.textContent="Submitted for review";submit.disabled=true;}
         }else if(record.status==="Returned for rework"){
@@ -214,7 +214,7 @@
           note.innerHTML="<strong>Admin feedback — action required</strong>"+safeReportText(record.feedback||"Please revise and resubmit.")+(record.dueDate?"<br>New deadline: "+safeReportText(record.dueDate):"");
           if(submit){submit.textContent="Resubmit for review";submit.disabled=false;}
         }else if(record.status==="Approved"){
-          if(status){status.textContent="Approved · completed";status.className="status done";}
+          if(status){status.textContent="Approved · completed";status.className="status done";}if(meta){const spans=meta.querySelectorAll("span");if(spans[1])spans[1].textContent="Progress: 100%";}
           note.innerHTML="<strong>Officially completed</strong>Approved by "+safeReportText(record.reviewedBy||"Admin")+" on "+safeReportText(record.reviewedAt||"")+".<br>"+safeReportText(record.feedback||"Task approved.");
           const fill=card.querySelector(".task-progress-track span");if(fill)fill.style.width="100%";if(submit){submit.textContent="Approved";submit.disabled=true;}
         }
@@ -226,7 +226,7 @@
       const now=new Intl.DateTimeFormat("en-ZA",{timeZone:"Africa/Johannesburg",dateStyle:"medium",timeStyle:"short"}).format(new Date());
       const history=previous.history||[];
       history.push({event:previous.status==="Returned for rework"?"Resubmitted":"Submitted for review",at:now,by:previewAccountName,feedback:previous.feedback||""});
-      records[id]={...previous,id,title:reviewTaskNames[id],status:"Under review",submittedBy:previewAccountName,submittedAt:now,dueDate:previous.dueDate||reviewOriginalDue[id],progress:previous.status==="Returned for rework"?0:(previous.progress||100),feedback:"",history};
+      records[id]={...previous,id,title:reviewTaskNames[id],status:"Under review",submittedBy:previewAccountName,submittedAt:now,dueDate:previous.dueDate||reviewOriginalDue[id],progress:100,feedback:"",history};
       try{saveTaskReviews(records);}catch(e){alert("Unable to save this review submission in browser storage.");return;}
       renderMemberTaskReviews();
       alert("Task submitted. It will remain incomplete until an admin reviews and approves it.");
