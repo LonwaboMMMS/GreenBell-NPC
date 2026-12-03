@@ -37,6 +37,8 @@
 }
 
 .issue-register{margin-top:18px}.issue-register .issue-intro{font-size:10px;color:var(--muted);margin:-5px 0 14px}.issue-register-list{display:grid;gap:11px}.issue-record{padding:14px;border:1px solid var(--line);border-radius:7px;background:#fbfcf9;break-inside:avoid}.issue-record-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.issue-record h3{font:700 12px Manrope;margin:0 0 5px}.issue-record p{font-size:10px;color:var(--muted);margin:6px 0}.issue-meta{display:flex;flex-wrap:wrap;gap:7px 14px;font-size:9px;color:var(--muted);margin-top:9px}.issue-empty{padding:15px;border:1px dashed var(--line);border-radius:7px;color:var(--muted);font-size:11px}.issue-source{font-size:8px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green)}
+
+.review-history{display:grid;gap:10px}.review-history-item{padding:13px;border:1px solid var(--line);border-radius:7px;background:#fbfcf9}.review-history-item h3{font:700 12px Manrope;margin:0 0 5px}.review-history-item p{font-size:10px;color:var(--muted);margin:4px 0}.review-history-item small{font-size:9px;color:var(--muted)}
 </style></head><body>
 <div class="ribbon"><b>MONTHLY REPORT PREVIEW</b> Sample information for demonstration — live task history will come from D1.</div>
 <header class="topbar"><a class="brand" href="/workspace/"><span class="mark">GB</span><span><b>green bell</b><small>workspace progress</small></span></a><nav class="links"><a href="/workspace/">← Workspace</a><a href="/workspace/admin/">Admin</a></nav></header>
@@ -76,6 +78,7 @@
 </article>
 </section>
 
+<section class="panel section" id="taskReviewHistory"><div class="panelhead"><h2>Task review & approval record</h2><span id="taskReviewHistoryCount">Review history</span></div><p class="issue-intro">This record distinguishes work submitted by members from work formally approved by management. Returned tasks remain outstanding until approved.</p><div class="review-history" id="taskReviewHistoryList"><div class="issue-empty">No task review activity has been recorded in this browser preview.</div></div></section>
 <section class="panel section issue-register" id="sharedIssueRegister"><div class="panelhead"><h2>Reported issues, blockers & management updates</h2><span id="issueRegisterCount">Shared register</span></div><p class="issue-intro">Reports submitted from the member workspace and admin console are collected here for the selected reporting month.</p><div class="issue-register-list" id="issueRegisterList"><div class="issue-empty">No reports recorded for this period yet.</div></div></section>
 <section class="panel section"><div class="panelhead"><h2>Delays, blockers & management notes</h2><span>Accountability record</span></div>
 <div class="task"><div class="tasktop"><div><h3>Supplier response dependency</h3><p>Impact: Procurement decision delayed</p></div><span class="pill waiting">External dependency</span></div><p style="margin-top:8px">Follow-up required: record each supplier contact attempt, request a response deadline and obtain an alternative quotation if no response is received.</p></div>
@@ -193,4 +196,15 @@ window.addEventListener("beforeprint",()=>{
 });
 const month=document.getElementById("month");
 month.addEventListener("change",()=>{renderIssueRegister();const labels={"2026-12":"December 2026","2026-11":"November 2026","2026-10":"October 2026"};document.querySelector(".head h1").textContent="Monthly progress report";document.querySelector(".ribbon").innerHTML="<b>MONTHLY REPORT PREVIEW</b> "+labels[month.value]+" selected · Sample information only — historical records will come from D1.";});
+
+const reviewStoreKey="greenBellTaskReviewWorkflowPreview";
+function readTaskReviews(){try{return JSON.parse(localStorage.getItem(reviewStoreKey))||{}}catch(e){return {};}}
+function renderTaskReviewHistory(){
+ const records=Object.values(readTaskReviews()).filter(item=>(item.history||[]).some(event=>(event.at||"").includes("Dec")||(event.at||"").includes("Nov")||(event.at||"").includes("Oct")));
+ const events=records.flatMap(item=>(item.history||[]).map(event=>({...event,title:item.title,status:item.status,dueDate:item.dueDate,feedback:event.feedback||item.feedback||""}))).reverse();
+ document.getElementById("taskReviewHistoryCount").textContent=events.length+" review event"+(events.length===1?"":"s");
+ document.getElementById("taskReviewHistoryList").innerHTML=events.length?events.map(event=>'<article class="review-history-item"><h3>'+issueEscape(event.title)+'</h3><p><b>'+issueEscape(event.event)+'</b> · '+issueEscape(event.by||"")+' · '+issueEscape(event.at||"")+'</p>'+(event.feedback?'<p>Feedback: '+issueEscape(event.feedback)+'</p>':'')+(event.dueDate?'<small>Deadline: '+issueEscape(event.dueDate)+'</small>':'')+'</article>').join(""):'<div class="issue-empty">No task review activity has been recorded in this browser preview.</div>';
+}
+renderTaskReviewHistory();
+window.addEventListener("storage",e=>{if(e.key===reviewStoreKey)renderTaskReviewHistory();});
 </script></body></html>
