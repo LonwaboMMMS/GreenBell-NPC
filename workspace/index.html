@@ -29,6 +29,8 @@
     @media(max-width:650px){.topbar{height:68px;padding:0 18px}.site-link{font-size:10px}.login-wrap{display:flex;flex-direction:column;align-items:stretch;gap:35px;padding:48px 20px}.login-intro h1{font-size:49px}.feature-list{grid-template-columns:1fr 1fr;gap:12px}.feature{font-size:10px;align-items:flex-start}.feature-icon{flex:0 0 32px;width:32px;height:32px}.login-card{padding:25px}.dashboard{padding:30px 17px 60px}.dash-head{align-items:flex-start}.dash-head h1{font-size:26px}.member-chip{font-size:0;padding:6px}.member-chip .avatar{font-size:11px}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:23px}.side-panel{grid-template-columns:1fr}.progress-card{grid-row:auto}.task-top{gap:7px}.task-meta{align-items:flex-start;flex-direction:column}.preview-label{font-size:9px}}
   
     .report-panel{margin-top:22px}.report-intro{font-size:11px;color:var(--muted);margin:-5px 0 18px}.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.report-field{display:grid;gap:6px}.report-field.full{grid-column:1/-1}.report-field label{font-size:10px;font-weight:700;color:#50594a}.report-field input,.report-field select,.report-field textarea{width:100%;border:1px solid #dfe5d9;border-radius:6px;padding:10px 11px;background:#fff;color:var(--ink);font:12px "DM Sans",sans-serif}.report-field textarea{min-height:88px;resize:vertical}.report-submit{margin-top:14px;border:0;border-radius:6px;background:var(--green);color:#fff;padding:11px 16px;font-size:11px;font-weight:700}.report-list{display:grid;gap:9px;margin-top:17px}.report-entry{padding:12px;border:1px solid var(--line);border-radius:7px;background:#fbfcf9}.report-entry b{font:700 12px Manrope}.report-entry p{font-size:11px;color:var(--muted);margin:5px 0}.report-entry small{font-size:9px;color:var(--muted)}.report-success{display:none;margin-top:10px;padding:9px 11px;border-radius:6px;background:var(--soft);color:var(--green);font-size:11px;font-weight:700}@media(max-width:650px){.report-grid{grid-template-columns:1fr}.report-field.full{grid-column:auto}}
+
+.review-note{margin-top:9px;padding:10px 12px;border-radius:6px;background:#f5f7f1;border:1px solid var(--line);font-size:10px;color:#56604f}.review-note strong{display:block;color:var(--ink);margin-bottom:3px}.review-status{font-size:9px;font-weight:700;color:var(--green)}
 </style>
 </head>
 <body>
@@ -80,22 +82,22 @@
         <div class="dash-grid">
           <section class="panel">
             <div class="panel-head"><h2>My assigned tasks</h2><span>Sample tasks · 6 total</span></div>
-            <article class="task">
+            <article class="task" data-review-task="weekly-garden-report">
               <div class="task-top"><div><h3>Prepare the weekly garden activity report</h3><p>Community Pilot Gardens · Compile activities, outcomes and challenges.</p></div><span class="status progress">In progress</span></div>
               <div class="task-meta"><span>Due 05 December 2026</span><span>Progress: 60%</span></div><div class="task-actions"><button class="small-btn green" data-action="report" data-task="Prepare the weekly garden activity report">Update progress</button><button class="small-btn" data-action="upload" data-task="Prepare the weekly garden activity report">Upload resources</button></div>
             </article>
-            <article class="task">
+            <article class="task" data-review-task="garden-photographs">
               <div class="task-top"><div><h3>Collect and organise garden photographs</h3><p>Communications · Select clear photographs from the latest activities.</p></div><span class="status pending">Not started</span></div>
               <div class="task-meta"><span>Due 07 December 2026</span><span>Progress: 0%</span></div><div class="task-actions"><button class="small-btn green" data-action="report" data-task="Collect and organise garden photographs">Update progress</button><button class="small-btn" data-action="upload" data-task="Collect and organise garden photographs">Upload resources</button></div>
             </article>
-            <article class="task">
+            <article class="task" data-review-task="seedling-development">
               <div class="task-top"><div><h3>Document seedling development</h3><p>Agriculture · Record growth observations and attach supporting images.</p></div><span class="status progress">In progress</span></div>
               <div class="task-meta"><span>Due 09 December 2026</span><span>Progress: 35%</span></div><div class="task-actions"><button class="small-btn green" data-action="report" data-task="Document seedling development">Update progress</button><button class="small-btn" data-action="upload" data-task="Document seedling development">Upload resources</button></div>
             </article>
-            <article class="task">
-              <div class="task-top"><div><h3>Review community garden supply list</h3><p>Operations · Check quantities and identify outstanding materials.</p></div><span class="status done">Submitted</span></div>
+            <article class="task" data-review-task="garden-supply-list">
+              <div class="task-top"><div><h3>Review community garden supply list</h3><p>Operations · Check quantities and identify outstanding materials.</p></div><span class="status pending">Ready for review</span></div>
               <div class="task-meta"><span>Submitted 01 December 2026</span><span>Awaiting review</span></div>
-            </article>
+            <div class="task-actions"><button class="small-btn green" type="button" data-review-submit="garden-supply-list">Submit for review</button></div></article>
           </section>
           <aside class="side-panel">
             <section class="progress-card"><div class="muted">YOUR OVERALL PROGRESS</div><div class="progress-number">65%</div><div class="bar"><span></span></div><small>2 of 6 assigned tasks completed or submitted</small></section>
@@ -188,6 +190,49 @@
       modalBody.innerHTML='<p style="font-size:12px;color:#778071">'+description.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))+'</p><div style="display:grid;gap:8px;margin:16px 0">'+details.map(x=>'<div style="padding:9px 11px;background:#f7f8f4;border-radius:5px;font-size:11px">'+x.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))+'</div>').join('')+'</div><p class="modal-help">Select “Update progress” or “Upload resources” on the task card to submit an update or supporting files.</p>';
       backdrop.style.display='flex';
     }));
-  </script>
+  
+    const reviewStoreKey="greenBellTaskReviewWorkflowPreview";
+    const reviewTaskNames={"weekly-garden-report":"Prepare the weekly garden activity report","garden-photographs":"Collect and organise garden photographs","seedling-development":"Document seedling development","garden-supply-list":"Review community garden supply list"};
+    const reviewOriginalDue={"weekly-garden-report":"2026-12-05","garden-photographs":"2026-12-07","seedling-development":"2026-12-09","garden-supply-list":"2026-12-02"};
+    function readTaskReviews(){try{return JSON.parse(localStorage.getItem(reviewStoreKey))||{}}catch(e){return {};}}
+    function saveTaskReviews(data){localStorage.setItem(reviewStoreKey,JSON.stringify(data));}
+    function renderMemberTaskReviews(){
+      const records=readTaskReviews();
+      document.querySelectorAll("[data-review-task]").forEach(card=>{
+        const id=card.dataset.reviewTask,record=records[id],status=card.querySelector(".status"),meta=card.querySelector(".task-meta");
+        let note=card.querySelector(".review-note");
+        if(!note){note=document.createElement("div");note.className="review-note";card.appendChild(note);}
+        const submit=card.querySelector("[data-review-submit]");
+        if(!record){if(submit)submit.disabled=false;note.innerHTML="<strong>Not submitted for review</strong>Submit the task when all required work and supporting files are ready.";return;}
+        if(record.status==="Under review"){
+          if(status){status.textContent="Under review";status.className="status pending";}
+          note.innerHTML="<strong>Awaiting admin review</strong>Submitted "+safeReportText(record.submittedAt||"")+". You can add comments while the admin reviews it.";
+          if(submit){submit.textContent="Submitted for review";submit.disabled=true;}
+        }else if(record.status==="Returned for rework"){
+          if(status){status.textContent="Returned for rework";status.className="status progress";}
+          if(meta){const spans=meta.querySelectorAll("span");if(spans[0]&&record.dueDate)spans[0].textContent="New due "+record.dueDate;if(spans[1])spans[1].textContent="Progress: 0%";}
+          note.innerHTML="<strong>Admin feedback — action required</strong>"+safeReportText(record.feedback||"Please revise and resubmit.")+(record.dueDate?"<br>New deadline: "+safeReportText(record.dueDate):"");
+          if(submit){submit.textContent="Resubmit for review";submit.disabled=false;}
+        }else if(record.status==="Approved"){
+          if(status){status.textContent="Approved · completed";status.className="status done";}
+          note.innerHTML="<strong>Officially completed</strong>Approved by "+safeReportText(record.reviewedBy||"Admin")+" on "+safeReportText(record.reviewedAt||"")+".<br>"+safeReportText(record.feedback||"Task approved.");
+          if(submit){submit.textContent="Approved";submit.disabled=true;}
+        }
+      });
+    }
+    document.querySelectorAll("[data-review-submit]").forEach(button=>button.addEventListener("click",()=>{
+      const id=button.dataset.reviewSubmit,records=readTaskReviews(),previous=records[id]||{};
+      if(previous.status==="Under review"||previous.status==="Approved")return;
+      const now=new Intl.DateTimeFormat("en-ZA",{timeZone:"Africa/Johannesburg",dateStyle:"medium",timeStyle:"short"}).format(new Date());
+      const history=previous.history||[];
+      history.push({event:previous.status==="Returned for rework"?"Resubmitted":"Submitted for review",at:now,by:previewAccountName,feedback:previous.feedback||""});
+      records[id]={...previous,id,title:reviewTaskNames[id],status:"Under review",submittedBy:previewAccountName,submittedAt:now,dueDate:previous.dueDate||reviewOriginalDue[id],progress:previous.status==="Returned for rework"?0:(previous.progress||100),feedback:"",history};
+      try{saveTaskReviews(records);}catch(e){alert("Unable to save this review submission in browser storage.");return;}
+      renderMemberTaskReviews();
+      alert("Task submitted. It will remain incomplete until an admin reviews and approves it.");
+    }));
+    renderMemberTaskReviews();
+    window.addEventListener("storage",e=>{if(e.key===reviewStoreKey)renderMemberTaskReviews();});
+</script>
 </body>
 </html>
