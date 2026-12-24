@@ -173,9 +173,9 @@ CREATE TABLE IF NOT EXISTS settlements (
   amount_cents INTEGER NOT NULL CHECK (amount_cents > 0),
   payment_method TEXT NOT NULL CHECK (payment_method IN ('eft','cash','card','debit_order','other')),
   bank_reference TEXT,
-  bank_account_id TEXT,
+  bank_account_id TEXT REFERENCES bank_accounts(id),
   journal_entry_id TEXT NOT NULL REFERENCES journal_entries(id),
-  evidence_document_id TEXT,
+  evidence_document_id TEXT REFERENCES evidence_documents(id),
   recorded_by TEXT NOT NULL REFERENCES workspace_users(id),
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
