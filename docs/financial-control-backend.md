@@ -44,3 +44,12 @@ Role names in the database are not a substitute for server-side authorization. E
 
 ## Compliance note
 This is an operational control design, not a certification of compliance with South African tax, NPO, grant-funder or accounting requirements. Have the chart of accounts, reporting basis, approval thresholds, retention policy and statutory reporting requirements reviewed by the organisation's accountant or independent reviewer before live use.
+
+
+## Isolated finance section
+
+The finance system is intended to run in a separate restricted area at `/workspace/finance-admin/`. Apply `migrations/0002_finance_access_isolation.sql` after migration 0001. It adds explicit finance access grants and report-export audit records.
+
+Finance access is not inherited from ordinary workspace roles. Even an ordinary workspace administrator must be denied unless they have an active finance grant. The database permits only one active finance operator; explicitly granted finance viewers are read-only. The full-system PDF is generated server-side and downloaded only after the same finance authorization check. See [financial-control-isolation.md](financial-control-isolation.md) for the complete access and PDF requirements.
+
+Do not use the existing browser-local `/workspace/finance/` prototype for real records. The isolated section is not live until D1, authentication, authorization middleware, finance APIs, private report/evidence storage and server-side PDF generation are deployed and tested.
